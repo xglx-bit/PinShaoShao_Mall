@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.xlx.xg.products.mapper.ProductSPUMapper">
+
+    <resultMap id="ProductSpuMap" type="com.xlx.xg.products.entity.ProductSPU">
+        <id column="id" property="id"/>
+        <result column="spu_code" property="spuCode"/>
+        <result column="title" property="title"/>
+        <result column="subtitle" property="subtitle"/>
+        <result column="brand" property="brand"/>
+        <result column="category_id" property="categoryId"/>
+        <result column="summary" property="summary"/>
+        <result column="detail" property="detail"/>
+        <result column="cover_image" property="coverImage"/>
+        <result column="status" property="status"/>
+        <result column="audit_status" property="auditStatus"/>
+        <result column="is_deleted" property="isDeleted"/>
+        <result column="created_by" property="createdBy"/>
+        <result column="updated_by" property="updatedBy"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+        <result column="version" property="version"/>
+    </resultMap>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO product_spu (
+            spu_code, title, subtitle, brand, category_id,
+            summary, detail, cover_image, status, audit_status,
+            is_deleted, created_by, updated_by, created_at, updated_at
+        ) VALUES (
+                     #{spuCode}, #{title}, #{subtitle}, #{brand}, #{categoryId},
+                     #{summary}, #{detail}, #{coverImage}, #{status}, #{auditStatus},
+                     #{isDeleted}, #{createdBy}, #{updatedBy}, #{createdAt}, #{updatedAt}
+                 )
+    </insert>
+
+</mapper>

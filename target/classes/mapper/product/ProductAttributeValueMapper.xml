@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.xlx.xg.products.mapper.ProductAttributeValueMapper">
+
+    <resultMap id="ProductAttributeValueMap" type="com.xlx.xg.products.entity.ProductAttributeValue">
+        <id column="id" property="id"/>
+        <result column="sku_id" property="skuId"/>
+        <result column="attr_value_id" property="attrValueId"/>
+        <result column="is_sale_attr" property="isSaleAttr"/>
+    </resultMap>
+
+    <select id="selectById" parameterType="long" resultMap="ProductAttributeValueMap">
+        SELECT id, sku_id, attr_value_id, is_sale_attr
+        FROM sku_attribute_value
+        WHERE id = #{id}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO product_attribute_value(
+            sku_id, attr_id, value, sort, create_at
+        ) VALUES (
+                     #{skuId}, #{attrId}, #{value}, #{sort}, #{createdAt}
+                 )
+    </insert>
+
+</mapper>
